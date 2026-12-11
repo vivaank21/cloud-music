@@ -8,6 +8,7 @@ import { errorHandler, notFound } from './middleware/error.js';
 import { env } from './config/env.js';
 
 const app = express();
+app.set("trust proxy", 1);
 
 app.use(helmet({ crossOriginResourcePolicy: false }));
 app.use(cors({ origin: env.corsOrigin }));
