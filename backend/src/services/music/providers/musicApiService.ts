@@ -27,10 +27,20 @@ export class MusicApiService {
     url.searchParams.set('query', query.trim());
 
     const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
-    if (!response.ok) {
-      throw new Error(`Music catalog request failed with status ${response.status}.`);
-    }
+   if (!response.ok) {
+  const errorBody = await response.text();
 
+  console.error('Music API Error:', {
+    status: response.status,
+    statusText: response.statusText,
+    url: url.toString(),
+    body: errorBody
+  });
+
+  throw new Error(
+    `Music catalog request failed: ${response.status} ${response.statusText}`
+  );
+}
     const results = saavnResponseSchema.parse(await response.json());
     return {
       tracks: results.map((track, index) => {
